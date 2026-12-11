@@ -86,6 +86,8 @@ h1 span { display: block; }
 .project-links a:hover { background: var(--background); border-color: var(--muted); }
 .project-links .demo { background: var(--text); color: white; border-color: var(--text); }
 .project-links .demo:hover { background: #414738; border-color: #414738; }
+.link-status { font-size: .8rem; color: var(--muted); padding-inline: 6px; }
+.link-note { margin: 8px 0 0; font-size: .8rem; line-height: 1.4; color: var(--muted); }
 
 .empty { padding: 32px; border: 1px dashed var(--line); border-radius: 8px; color: var(--muted); }
 footer .container { border-top: 1px solid var(--line); display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-top: 48px; padding-block: 24px 36px; color: var(--muted); font-size: .82rem; line-height: 1.5; }

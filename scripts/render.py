@@ -7,6 +7,16 @@ import json
 DOCS = Path(__file__).resolve().parents[1] / "docs"
 
 
+def link_action(title, url, label, *, class_name="", status=None, accessible_label=None):
+    if status:
+        return f'<span class="link-status">{escape(status)}</span>'
+    class_attribute = f' class="{class_name}"' if class_name else ""
+    return (
+        f'<a{class_attribute} href="{escape(url, quote=True)}" aria-label="{escape(accessible_label or label)} for {title}">'
+        f'{escape(label)} <span aria-hidden="true">↗</span></a>'
+    )
+
+
 def project_card(project):
     title = escape(project["title"])
     image = escape(project["image"], quote=True)
@@ -15,8 +25,20 @@ def project_card(project):
     byline = f'\n            <p class="byline">{escape(project["submittedBy"])}</p>' if project["submittedBy"] else ""
     finalist = '\n              <span class="finalist">Finalist</span>' if project["finalistPlace"] else ""
     submission_url = escape(project["submissionUrl"], quote=True)
-    project_url = escape(project["projectUrl"], quote=True)
-    github_url = escape(project["githubUrl"], quote=True)
+    alternative = project.get("projectAlternative")
+    if alternative:
+        demo = link_action(title, alternative["url"], alternative["label"], class_name="demo")
+    else:
+        demo = link_action(
+            title, project["projectUrl"], "Live project", class_name="demo",
+            status=project.get("projectLinkStatus"), accessible_label="Open project",
+        )
+    github = link_action(
+        title, project["githubUrl"], "GitHub", status=project.get("githubLinkStatus"),
+        accessible_label="GitHub repository",
+    )
+    note = alternative.get("note") if alternative else None
+    link_note = f'\n            <p class="link-note">{escape(note)}</p>' if note else ""
     slug = escape(project["slug"], quote=True)
     return f"""        <article class="project" id="{slug}">
           <a class="media" href="{image}" aria-label="View full image for {title}">
@@ -29,9 +51,9 @@ def project_card(project):
             <h2>{title}</h2>{byline}
             <p class="description">{escape(project["description"])}</p>
             <div class="project-links">
-              <a class="demo" href="{project_url}" aria-label="Open project for {title}">Live project <span aria-hidden="true">↗</span></a>
-              <a href="{github_url}" aria-label="GitHub repository for {title}">GitHub <span aria-hidden="true">↗</span></a>
-            </div>
+              {demo}
+              {github}
+            </div>{link_note}
           </div>
         </article>"""
 

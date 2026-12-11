@@ -11,3 +11,7 @@ Summaries are paraphrased from the submissions, public project pages and READMEs
 Edit `docs/projects.json` and run `python3 scripts/render.py` to regenerate the static HTML. Run `python3 -m http.server 8000 --directory docs` and open `http://localhost:8000/` to preview it.
 
 GitHub Pages publishes `/docs` from `main`.
+
+## Submitted links
+
+The JSON keeps the submitted project and GitHub URLs. When an original link is unavailable, the catalog shows its status or links to a verified fallback. Wild Rumble has a short clip from the official event board. Brickshift has a downloadable 3D preview from its repository. The interactive Brickshift simulator requires a separate server.

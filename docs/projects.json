@@ -114,7 +114,8 @@
       "submittedBy": "SBTest05",
       "rank": 8,
       "votes": 19,
-      "finalistPlace": null
+      "finalistPlace": null,
+      "githubLinkStatus": "GitHub unavailable"
     },
     {
       "slug": "supacity",
@@ -142,7 +143,12 @@
       "submittedBy": "Weily Ngui",
       "rank": 10,
       "votes": 17,
-      "finalistPlace": null
+      "finalistPlace": null,
+      "projectLinkStatus": "Demo requires ChatGPT sign-in",
+      "projectAlternative": {
+        "label": "Demo clip",
+        "url": "https://zwybzivdjwharcvdkzwk.supabase.co/storage/v1/object/public/clips/singapore/0f4f9392-910d-4171-8a2e-94789bd8ca62-mxhk7b3u.mp4"
+      }
     },
     {
       "slug": "moral-twin",
@@ -198,7 +204,13 @@
       "submittedBy": "Wilson Tai",
       "rank": 14,
       "votes": 13,
-      "finalistPlace": null
+      "finalistPlace": null,
+      "projectLinkStatus": "Hosted demo timed out",
+      "projectAlternative": {
+        "label": "3D preview file",
+        "url": "https://github.com/wndxwilson/builder-day-wilson/blob/40a64698e84aa53d69350fe78de642a470436db1/Brickshift-Playroom.html",
+        "note": "Download the HTML file from GitHub and open it in your browser to view the preview."
+      }
     },
     {
       "slug": "mocha-gift",
@@ -366,7 +378,8 @@
       "submittedBy": "Rivaldo Caga",
       "rank": 26,
       "votes": 7,
-      "finalistPlace": null
+      "finalistPlace": null,
+      "projectLinkStatus": "Demo paused"
     },
     {
       "slug": "fasterlah",
@@ -929,7 +942,8 @@
       "submittedBy": "Harshdeep Jadhav",
       "rank": 66,
       "votes": 1,
-      "finalistPlace": null
+      "finalistPlace": null,
+      "githubLinkStatus": "GitHub unavailable"
     },
     {
       "slug": "spot-the-merlion",
@@ -972,7 +986,8 @@
       "submittedBy": "Venkateshwaran",
       "rank": 69,
       "votes": 0,
-      "finalistPlace": null
+      "finalistPlace": null,
+      "githubLinkStatus": "GitHub unavailable"
     },
     {
       "slug": "hackervally",
